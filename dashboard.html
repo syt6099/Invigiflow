@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Dashboard – Invigiflow</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" href="brand.svg">
+    </head>
+    <body>
+        <div id="app">
+            <main>
+                <div class="flex-between page-heading">
+                    <div><h1>Dashboard</h1><p class="text-muted" id="welcome-msg"></p></div>
+                    <a class="btn btn-primary" href="settings.html"><span aria-hidden="true">＋</span> New Exam Week</a>
+                </div>
+                <section class="card">
+                    <div class="card-header">
+                        <h2>Exam Week Records</h2>
+                        <span class="text-muted" id="exam-count"></span>
+                    </div>
+                    <div id="exam-week-list" class="exam-list"></div>
+                </section>
+                <div class="dash-grid">
+                    <a class="card shortcut" href="database.html">
+                        <span data-icon="people"></span>
+                        <div><h3>Teacher Database</h3><p class="text-muted" id="teacher-count"></p></div>
+                        <span>→</span>
+                    </a>
+                    <a class="card shortcut" href="timetable.html?school=1">
+                        <span data-icon="calendar"></span>
+                        <div><h3>School Timetable</h3><p class="text-muted" id="period-count"></p></div>
+                        <span>→</span>
+                    </a>
+                </div>
+            </main>
+            <div id="toast" role="status" class="toast"></div>
+        </div>
+        <script src="schedule.js"></script>
+        <script src="app.js"></script>
+    </body>
+</html>

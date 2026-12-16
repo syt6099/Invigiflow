@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Database – Invigiflow</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" href="brand.svg">
+    </head>
+    <body>
+        <div id="app">
+            <main>
+                <a id="db-back" href="dashboard.html" class="back-link">← Dashboard</a>
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h2>Teacher Database</h2>
+                        <div class="flex gap-2">
+                            <a href="database-upload.html" class="btn btn-outline btn-sm">Upload</a>
+                            <a href="database-edit.html" class="btn btn-outline btn-sm">Edit</a>
+                            <button class="btn btn-outline btn-sm" id="print-db-btn">Print</button>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Name</th><th>Email</th><th>Subjects</th><th>Years</th><th>Teaching Hrs</th></tr></thead>
+                            <tbody id="db-table-body"></tbody>
+                        </table>
+                    </div>
+                    <div id="db-empty" class="empty-state">No teachers in database.</div>
+                </div>
+            </main>
+            <div id="toast" role="status" class="toast"></div>
+        </div>
+        <script src="schedule.js"></script>
+        <script src="app.js"></script>
+    </body>
+</html>
