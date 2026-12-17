@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Review Exams – Invigiflow</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" href="brand.svg">
+    </head>
+    <body>
+        <div id="app">
+            <main>
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h2>Review Exams</h2>
+                    </div>
+                    <div class="table-wrap" id="review-table">
+                        <table>
+                            <thead>
+                                <tr><th>#</th><th>Subject</th><th>Exam Name</th><th>Type</th><th>Students</th><th>Start</th><th>End</th><th></th></tr>
+                            </thead>
+                            <tbody id="parse-table-body"></tbody>
+                        </table>
+                    </div>
+                    <datalist id="subject-list-parse"></datalist><div id="block-preview"></div>
+                    <details class="mt-4"><summary>＋ Add another exam</summary>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="parse-add-subject">Subject</label>
+                                <input type="text" id="parse-add-subject" placeholder="e.g. Mathematics" list="subject-list-parse">
+                            </div>
+                            <div class="form-group">
+                                <label for="parse-add-name">Exam Name</label>
+                                <input type="text" id="parse-add-name" placeholder="e.g. Math Final">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="parse-add-type">Type</label>
+                                <select id="parse-add-type">
+                                    <option value="internal">Internal</option>
+                                    <option value="external">External</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="parse-add-students"># Students</label>
+                                <input type="number" id="parse-add-students" placeholder="30">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="parse-add-start">Start Time</label>
+                                <input type="datetime-local" id="parse-add-start">
+                            </div>
+                            <div class="form-group">
+                                <label for="parse-add-end">End Time</label>
+                                <input type="datetime-local" id="parse-add-end">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm" id="parse-add-exam-btn">Add Exam</button>
+                    </details>
+                    <div class="flex gap-2 mt-4">
+                        <button class="btn btn-outline" id="save-exams">Save changes</button><button class="btn btn-primary" id="confirm-parse-btn">Generate allocations →</button>
+                        <a href="upload.html" class="btn btn-outline">Back</a>
+                    </div>
+                </div>
+            </main>
+            <div id="toast" role="status" class="toast"></div>
+        </div>
+        <script src="schedule.js"></script>
+        <script src="app.js?v=2.1.1"></script>
+        <script src="setup.js"></script>
+    </body>
+</html>
