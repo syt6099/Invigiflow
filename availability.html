@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Teacher Availability – Invigiflow</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" href="brand.svg">
+    </head>
+    <body>
+        <div id="app">
+            <main>
+                <section class="card">
+                    <div class="card-header">
+                        <h2>Teacher Availability</h2>
+                        <button id="class-template" class="btn btn-outline btn-sm">Download CSV template</button>
+                    </div>
+                    <p class="text-muted mb-3">Upload class codes, year groups, teacher emails and period codes. Each listed lesson blocks the teacher. A new CSV replaces the class list for all exam weeks.</p>
+                    <div class="file-row">
+                        <input type="file" accept=".csv,text/csv" id="class-file" aria-label="Teacher availability CSV">
+                        <button id="import-classes" class="btn btn-primary">Import CSV</button>
+                    </div>
+                    <div id="class-info" aria-live="polite"></div>
+                    <div id="class-preview" class="table-wrap scroll-y"></div>
+                </section>
+                <section class="card" id="grade-card">
+                    <div class="card-header"><h3>Classes running this exam week</h3><button class="link" id="restore-classes">Restore all classes</button></div>
+                    <p class="text-muted">Uncheck a year to cancel all its classes, or expand it to release individual periods.</p>
+                    <div id="grades"></div>
+                </section>
+                <section class="card">
+                    <div class="card-header"><h3>Teacher overrides</h3><a class="back-link" id="manage-teachers" href="database.html">Manage teachers →</a></div>
+                    <label class="check"><input type="checkbox" id="all-available"> Make all teachers available</label>
+                    <p class="text-muted mb-3">Overrides ignore classes and manual time off. Overlapping duties and external subject restrictions still apply.</p>
+                    <input type="search" placeholder="Find a teacher by name or email" aria-label="Find a teacher" id="teacher-filter">
+                    <div id="force-list" class="scroll-y"></div>
+                </section>
+                <section class="card">
+                    <h3>Manual time off</h3>
+                    <div class="form-group mt-3">
+                        <label for="avail-teacher-select">Teacher</label>
+                        <select id="avail-teacher-select"></select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label for="avail-start">Unavailable from</label><input type="datetime-local" id="avail-start"></div>
+                        <div class="form-group"><label for="avail-end">Unavailable to</label><input type="datetime-local" id="avail-end"></div>
+                    </div>
+                    <button id="add-avail-btn" class="btn btn-outline">＋ Add time off</button>
+                    <div id="avail-list" class="mt-3"></div>
+                </section>
+                <div class="actions">
+                    <a id="confirm-avail-btn" href="upload.html" class="btn btn-primary">Next · Exam sessions →</a>
+                    <a class="btn btn-outline" href="timetable.html">Back</a>
+                </div>
+            </main>
+            <div id="toast" role="status" class="toast"></div>
+        </div>
+        <script src="schedule.js"></script>
+        <script src="app.js"></script>
+        <script src="setup.js"></script>
+    </body>
+</html>
