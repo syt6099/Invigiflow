@@ -1,0 +1,12 @@
+{
+  "name": "invigiflow-site",
+  "version": "2.1.2",
+  "private": true,
+  "workspaces": ["backend"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node backend/server.js",
+    "check-db": "node backend/db.js",
+    "test": "node --test backend/tests/*.test.js"
+  }
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>School Timetable – Invigiflow</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" href="brand.svg">
+    </head>
+    <body>
+        <div id="app">
+            <main>
+                <section class="card">
+                    <div class="card-header">
+                        <h2>School Timetable</h2>
+                        <button id="add-week" class="btn btn-outline btn-sm">＋ Add cycle week</button>
+                    </div>
+                    <p class="text-muted mb-4">Set lesson times for each weekday. This schedule is shared across your exam weeks.</p>
+                    <div class="cycle-bar">
+                        <select aria-label="Cycle week to edit" id="cycle-week"></select>
+                        <button id="remove-week" class="link" hidden>Remove last week</button>
+                    </div>
+                    <div id="day-tabs" class="day-tabs"></div>
+                    <div class="flex-between mb-3 gap-3">
+                        <label class="inline-flex gap-2">Day code <input id="day-code" autocomplete="off" placeholder="WB"></label>
+                        <button id="copy-day" class="btn btn-outline btn-sm">Copy day…</button>
+                    </div>
+                    <div id="period-list"></div>
+                    <button id="add-period" class="btn btn-outline mt-3">＋ Add period</button>
+                </section>
+                <section id="week-options" class="card">
+                    <h3>Invigilation blocks</h3>
+                    <label class="check mt-3"><input id="align" type="checkbox"> Align blocks with lesson periods</label>
+                    <p class="text-muted">Split exams at lesson starts and ends. Breaks stay covered. Outside lesson times, exams over 90 minutes split into hourly blocks.</p>
+                    <label class="mt-4" for="start-cycle">Cycle week containing the exam start date</label>
+                    <select id="start-cycle"></select>
+                </section>
+                <div class="actions">
+                    <button id="save-timetable" class="btn btn-primary">Save &amp; continue →</button>
+                    <a class="btn btn-outline" id="timetable-back" href="settings.html">Back</a>
+                </div>
+                <dialog id="copy-dialog">
+                    <h2 id="copy-title"></h2>
+                    <p class="text-muted" id="copy-hint"></p>
+                    <label class="check mt-4"><input type="checkbox" id="copy-all"> Select all other days</label>
+                    <div id="copy-targets"></div>
+                    <p class="warning" id="copy-error" hidden></p>
+                    <div class="actions">
+                        <button class="btn btn-primary" id="apply-copy">Copy to selected days</button>
+                        <button class="btn btn-outline" id="cancel-copy">Cancel</button>
+                    </div>
+                </dialog>
+            </main>
+            <div id="toast" role="status" class="toast"></div>
+        </div>
+        <script src="schedule.js"></script>
+        <script src="app.js?v=2.1.1"></script>
+        <script src="setup.js"></script>
+    </body>
+</html>
